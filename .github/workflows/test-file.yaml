@@ -22,12 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683       # v4.2.2
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd       # v6.0.2
         with:
           persist-credentials: false
 
       - name: Set up Miniconda
-        uses: conda-incubator/setup-miniconda@505e6394dae86d6a5c7fbb6e3fb8938e3e863830       # v3.1.1
+        uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167       # v3.3.0
         with:
           activate-environment: ''
           run-post: false
@@ -41,7 +41,7 @@ jobs:
           input-directory: recipes/defaults
 
       - name: Upload installer to Github artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02       # v4.6.2
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f       # v7.0.0
         with:
           path: ${{ steps.create-installer.outputs.artifacts-directory }}/*
           name: signing-test
@@ -66,7 +66,7 @@ jobs:
         shell: bash
 
       - name: Run installer
-        uses: conda-incubator/setup-miniconda@505e6394dae86d6a5c7fbb6e3fb8938e3e863830       # v3.1.1
+        uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167       # v3.3.0
         with:
           activate-environment: ''
           installation-dir: ${{ runner.temp }}/installer_test

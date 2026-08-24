@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Miniconda
-        uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167       # v3.3.0
+        uses: conda-incubator/setup-miniconda@8ee1f361103df19b6f8c8655fd3967a8ecb162d5       # v4.0.1
         with:
           activate-environment: ''
           run-post: false
@@ -124,7 +124,7 @@ jobs:
           persist-credentials: false
 
       - name: Download micromamba
-        uses: mamba-org/setup-micromamba@add3a49764cedee8ee24e82dfde87f5bc2914462  # v2.0.7
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39  # v3.2.1
         with:
           init-shell: none
 
